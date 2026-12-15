@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵魂军团 · Lantern Lane</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 105%,#634467,#202446 55%,#0a1027);color:#fff2d3;font:15px system-ui;text-align:center}main{padding:12px;position:relative}small{font:bold 11px system-ui;letter-spacing:5px;color:#efbd80}h1{font:normal clamp(24px,5vh,42px) Georgia,serif;margin:8px}p{color:#d2d3ef;margin:8px auto 18px;font-size:14px}button{cursor:pointer;color:inherit;background:#262b4b;border:1px solid #77779a;border-radius:24px;padding:10px 20px;font:inherit;touch-action:manipulation}button:hover{border-color:#ffd59b}button:active{transform:scale(.95)}#grid{width:clamp(165px,min(82vw,56dvh),390px);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#grid button{aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:20%;background:#191f3b;border-color:#414b71}#grid .on{background:radial-gradient(#995333,#462944);border-color:#d88b53}i{display:grid;place-items:center;width:47%;height:56%;background:repeating-linear-gradient(#ffffff09 0 10%,transparent 10% 14%),#354266;border-radius:44%;color:#8291bc;box-shadow:0 -12px 0 -8px,0 12px 0 -8px;transition:.18s}i:after{content:'✦';font:normal 22px Georgia}.on i{background:repeating-linear-gradient(#ffae4726 0 10%,#f9763926 10% 14%),radial-gradient(#fffcdc,#ffc655 58%,#f47743);color:#ffe2a1;box-shadow:0 -12px 0 -8px,0 12px 0 -8px,0 0 25px #ffac53aa}.on i:after{color:#be521b}footer{margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;max-width:390px}#action{background:#ffd598;color:#32203a;font-weight:bold}body:before{content:'';position:fixed;inset:0;background:radial-gradient(1px 1px at 21px 38px,#ffe5bf,transparent) 0 0/73px 103px,radial-gradient(1px 1px at 62px 21px,#fff,transparent) 0 0/127px 89px;pointer-events:none}@media(max-height:460px){main{padding:4px}h1,p,footer{margin:4px auto}small{display:none}button{padding:6px 12px}}
+</style>
+<main><small>✦ SOULHOME ✦</small><h1></h1><p></p><div id="grid"></div><footer><span aria-live="polite"></span><button id="action"></button></footer></main>
+<script>
+const grid=document.querySelector('#grid'),action=document.querySelector('#action');
+const stages=[[4],[0,8],[1,3,8],[0,2,4,6],[0,1,4,5,7]];
+let level=0, moves, lights, won;
+function flip(n){
+  for(let j=0;j<9;j++){
+    const distance=Math.abs(n%3-j%3)+Math.abs(Math.floor(n/3)-Math.floor(j/3));
+    if(distance<=1) lights[j]=!lights[j];
+  }
+}
+function render(){
+  won=lights.every(Boolean);
+  Array.from(grid.children).forEach((button,i)=>{
+    button.classList.toggle('on',lights[i]);
+    button.setAttribute('aria-pressed',lights[i]);
+    button.disabled=won;
+  });
+  document.querySelector('h1').textContent=won?'All aglow!':'Lantern Lane';
+  document.querySelector('p').textContent='Tap a lantern to switch it and its neighbors. Light all nine!';
+  document.querySelector('span').textContent=`${level+1} / ${stages.length} · ${moves} ${moves===1?'move':'moves'}`;
+  action.textContent=!won?'Reset':level===stages.length-1?'Replay':'Next →';
+}
+function start(){
+  moves=0; lights=Array(9).fill(true); stages[level].forEach(flip); render();
+}
+for(let i=0;i<9;i++){
+  const button=document.createElement('button');
+  button.setAttribute('aria-label','Light '+(i+1));
+  button.append(document.createElement('i'));
+  button.onclick=()=>{flip(i);moves++;render()};
+  grid.append(button);
+}
+action.onclick=()=>{if(won)level=(level+1)%stages.length;start()};
+start();
+</script></html>
