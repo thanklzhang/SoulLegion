@@ -8,4 +8,4 @@
 开始改吧
 
 
-我这有一个 D:\GameProject\灵魂军团 本地的一个游戏项目 Client 是已经做好的网页游戏
+我这有一个 D:\GameProject\SoulLegion 本地的一个游戏项目 Client 是已经做好的网页游戏
